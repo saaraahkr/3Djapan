@@ -10,7 +10,7 @@ import {
 import * as THREE from "three";
 import Player from "./Player.jsx";
 
-const BASE = "/models/Japan/japanese-town/";
+const BASE = `${import.meta.env.BASE_URL}models/Japan/japanese-town/`;
 
 // ===================================
 // GROUND
