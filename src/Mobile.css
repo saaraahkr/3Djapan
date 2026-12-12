@@ -1,0 +1,414 @@
+
+/* =========================================
+   SARAH KARA - MOBILE RESPONSIVE EXPERIENCE
+   ========================================= */
+
+/* Full-screen 3D application */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    overscroll-behavior: none;
+  }
+
+  .portfolio-shell {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    isolation: isolate;
+  }
+
+  .scene-layer {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    touch-action: none;
+  }
+
+  .scene-layer canvas {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    touch-action: none;
+  }
+
+  /* WELCOME SCREEN */
+
+  .welcome-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 100 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    padding:
+      max(16px, env(safe-area-inset-top))
+      16px
+      max(16px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+  .welcome-card {
+    width: min(100%, 480px) !important;
+    max-height: calc(100dvh - 32px);
+    padding: clamp(20px, 5vw, 32px) !important;
+    overflow-y: auto;
+    box-sizing: border-box;
+    border-radius: 20px;
+  }
+
+  .welcome-card h1 {
+    font-size: clamp(28px, 7vw, 43px) !important;
+    line-height: 1.08;
+  }
+
+  .welcome-card p {
+    font-size: clamp(13px, 3.2vw, 16px) !important;
+    line-height: 1.65;
+  }
+
+  .welcome-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .welcome-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 16px 0;
+    color: #d9b3c7;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  .enter-world-button {
+    min-height: 48px !important;
+    width: 100%;
+    touch-action: manipulation;
+  }
+
+  /* HIDE DESKTOP KEYBOARD HINTS */
+
+  .movement-hud {
+    display: none !important;
+  }
+
+  .nearby-prompt {
+    display: none !important;
+  }
+
+  /* DETAILS PANEL - PORTRAIT DEFAULT */
+
+  .details-panel {
+    position: fixed !important;
+    z-index: 38 !important;
+    top: auto !important;
+    left: 9px !important;
+    right: 9px !important;
+    bottom: max(9px, env(safe-area-inset-bottom)) !important;
+
+    width: auto !important;
+    max-width: none !important;
+    max-height: 65dvh !important;
+
+    display: flex !important;
+    flex-direction: column;
+    overflow: hidden !important;
+
+    border-radius: 17px !important;
+    box-sizing: border-box;
+  }
+
+  .panel-top {
+    flex-shrink: 0;
+    min-height: 54px;
+    padding: 11px 14px !important;
+  }
+
+  .panel-close {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px;
+    min-height: 42px;
+    font-size: 25px !important;
+    touch-action: manipulation;
+  }
+
+  .panel-content {
+    min-height: 0;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    padding: 13px !important;
+  }
+
+  .panel-content h2 {
+    font-size: clamp(23px, 6vw, 31px) !important;
+    line-height: 1.15;
+  }
+
+  .panel-description {
+    font-size: 13px !important;
+    line-height: 1.65 !important;
+  }
+
+  .panel-footer {
+    flex-shrink: 0;
+    padding: 9px !important;
+    font-size: 8px !important;
+  }
+
+  /* PROJECT CARDS */
+
+  .project-showcase {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .project-feature-card {
+    width: 100%;
+    min-width: 0;
+    padding: 13px !important;
+    box-sizing: border-box;
+  }
+
+  .project-feature-card h3 {
+    font-size: 17px !important;
+  }
+
+  .project-feature-card p {
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+  }
+
+  .project-feature-category {
+    font-size: 8px !important;
+  }
+
+  /* SKILLS */
+
+  .skills-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+
+  .skill-card {
+    min-width: 0;
+    padding: 11px !important;
+  }
+
+  .skill-card h3 {
+    font-size: 13px !important;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px !important;
+  }
+
+  .tags span {
+    font-size: 10px !important;
+  }
+
+  /* ABOUT */
+
+  .about-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .about-item {
+    font-size: 12px !important;
+    line-height: 1.5;
+  }
+
+  /* CONTACT */
+
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .contact-list a {
+    min-height: 55px;
+    padding: 11px !important;
+    gap: 7px;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+  }
+
+  .contact-list a strong {
+    font-size: 11px !important;
+    overflow-wrap: anywhere;
+  }
+
+  /* INTERACTIVE MAP */
+
+  .sakura-map-widget {
+    z-index: 28 !important;
+  }
+
+  /* BUTTON INTERACTION */
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+}
+
+/* =========================================
+   PORTRAIT PHONES
+   ========================================= */
+
+@media (max-width: 900px) and (orientation: portrait) {
+
+  .details-panel {
+    max-height: 61dvh !important;
+  }
+
+  .panel-content {
+    padding-bottom: 20px !important;
+  }
+
+  .sakura-map-widget {
+    max-width: calc(100vw - 18px);
+  }
+}
+
+/* =========================================
+   LANDSCAPE PHONES AND SMALL TABLETS
+   ========================================= */
+
+@media (max-width: 900px) and (orientation: landscape) {
+
+  .welcome-card {
+    max-width: 510px !important;
+    padding: 15px 24px !important;
+  }
+
+  .welcome-card h1 {
+    font-size: clamp(24px, 5vw, 34px) !important;
+  }
+
+  .welcome-card p {
+    margin: 8px 0 !important;
+    font-size: 12px !important;
+  }
+
+  .welcome-tags {
+    gap: 5px;
+  }
+
+  .details-panel {
+    top: max(8px, env(safe-area-inset-top)) !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    left: auto !important;
+    right: 9px !important;
+
+    width: min(46vw, 420px) !important;
+    max-height: none !important;
+  }
+
+  .panel-top {
+    min-height: 45px;
+    padding: 7px 12px !important;
+  }
+
+  .panel-content {
+    padding: 10px !important;
+  }
+
+  .panel-content h2 {
+    font-size: 22px !important;
+  }
+
+  .project-showcase {
+    grid-template-columns: 1fr !important;
+    gap: 7px !important;
+  }
+
+  .project-feature-card {
+    padding: 9px !important;
+  }
+
+  .project-feature-card p {
+    font-size: 11px !important;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* =========================================
+   VERY SMALL SCREENS
+   ========================================= */
+
+@media (max-width: 360px) {
+
+  .sakura-map-widget {
+    width: 174px !important;
+  }
+
+  .mobile-joystick {
+    width: 100px !important;
+    height: 100px !important;
+  }
+
+  .mobile-action-button {
+    min-width: 66px !important;
+    min-height: 66px !important;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-action-button,
+  .joystick-knob {
+    transition: none !important;
+  }
+}
