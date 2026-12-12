@@ -18,7 +18,6 @@ import "./Mobile.css";
 
 // ===================================
 // MAP DESTINATIONS
-// Must match JapanWorld INTERACTABLES
 // ===================================
 
 const MAP_DESTINATIONS = {
@@ -215,6 +214,118 @@ function WelcomeOverlay({ onEnter }) {
 }
 
 // ===================================
+// MUSIC CONTROL
+// ===================================
+
+function MusicControl({
+  audioRef,
+  musicOn,
+  musicError,
+  onToggle
+}) {
+  return (
+    <>
+      <style>{`
+        .sakura-music-button {
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          z-index: 65;
+
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+
+          min-height: 43px;
+          padding: 0 17px;
+
+          border: 1px solid rgba(255,190,211,.48);
+          border-radius: 30px;
+
+          background: rgba(25,17,35,.88);
+          color: #ffe5ef;
+
+          font-family: Inter, Arial, sans-serif;
+          font-size: 10px;
+          font-weight: 900;
+          letter-spacing: 1.2px;
+
+          backdrop-filter: blur(14px);
+          box-shadow: 0 6px 22px rgba(0,0,0,.3);
+
+          cursor: pointer;
+          transition: .2s;
+          touch-action: manipulation;
+        }
+
+        .sakura-music-button:hover {
+          background: rgba(125,65,98,.95);
+          border-color: #ffb5d0;
+          transform: translateY(-2px);
+        }
+
+        .sakura-music-icon {
+          font-size: 17px;
+          color: #ffb5d0;
+        }
+
+        .sakura-music-button.is-playing {
+          border-color: rgba(255,181,208,.8);
+          box-shadow:
+            0 0 15px rgba(255,150,195,.18),
+            0 6px 22px rgba(0,0,0,.3);
+        }
+
+        .sakura-music-status {
+          color: #e6a7c1;
+        }
+
+        @media (max-width: 900px) {
+          .sakura-music-button {
+            top: 10px;
+            right: 10px;
+            min-height: 37px;
+            padding: 0 11px;
+            gap: 6px;
+            font-size: 9px;
+          }
+
+          .sakura-music-icon {
+            font-size: 15px;
+          }
+        }
+      `}</style>
+
+      <button
+        className={`sakura-music-button ${
+          musicOn ? "is-playing" : ""
+        }`}
+        onClick={onToggle}
+        aria-label={musicOn ? "Pause music" : "Play music"}
+        title={musicError ? "Check your music file" : "Toggle Japanese background music"}
+      >
+        <span className="sakura-music-icon">
+          {musicOn ? "♫" : "♪"}
+        </span>
+
+        <span>
+          {musicError
+            ? "MUSIC UNAVAILABLE"
+            : musicOn
+              ? "MUSIC ON"
+              : "MUSIC OFF"}
+        </span>
+
+        <span className="sakura-music-status">
+          {musicOn ? "●" : "○"}
+        </span>
+      </button>
+    </>
+  );
+}
+
+// ===================================
 // DETAILS PANEL
 // ===================================
 
@@ -256,8 +367,6 @@ function DetailsPanel({ section, onClose }) {
           </p>
         )}
 
-        {/* ABOUT */}
-
         {section.bullets && (
           <div className="about-list">
             {section.bullets.map(item => (
@@ -268,8 +377,6 @@ function DetailsPanel({ section, onClose }) {
             ))}
           </div>
         )}
-
-        {/* PROJECTS */}
 
         {section.projects && (
           <div className="project-showcase">
@@ -295,8 +402,6 @@ function DetailsPanel({ section, onClose }) {
           </div>
         )}
 
-        {/* SKILLS */}
-
         {section.groups && (
           <div className="skills-grid">
             {section.groups.map(group => (
@@ -312,8 +417,6 @@ function DetailsPanel({ section, onClose }) {
             ))}
           </div>
         )}
-
-        {/* CONTACT */}
 
         {section.links && (
           <div className="contact-list">
@@ -350,10 +453,14 @@ function DetailsPanel({ section, onClose }) {
 
 export default function App() {
   const keysRef = useRef(new Set());
+  const audioRef = useRef(null);
 
   const [nearby, setNearby] = useState(null);
   const [activeSection, setActiveSection] = useState(null);
   const [hasEntered, setHasEntered] = useState(false);
+
+  const [musicOn, setMusicOn] = useState(false);
+  const [musicError, setMusicError] = useState(false);
 
   const [playerPosition, setPlayerPosition] = useState({
     x: 0,
@@ -364,6 +471,52 @@ export default function App() {
     touch: false,
     portrait: false
   });
+
+  // ===================================
+  // MUSIC FUNCTIONS
+  // ===================================
+
+  const startMusic = useCallback(() => {
+    const audio = audioRef.current;
+
+    if (!audio) return;
+
+    audio.volume = 0.35;
+
+    const playback = audio.play();
+
+    if (playback && typeof playback.then === "function") {
+      playback
+        .then(() => {
+          setMusicOn(true);
+          setMusicError(false);
+        })
+        .catch(error => {
+          console.warn("Music playback failed:", error);
+          setMusicOn(false);
+        });
+    }
+  }, []);
+
+  const enterWorld = useCallback(() => {
+    setHasEntered(true);
+
+    // Start music directly from the visitor's click.
+    startMusic();
+  }, [startMusic]);
+
+  const toggleMusic = useCallback(() => {
+    const audio = audioRef.current;
+
+    if (!audio) return;
+
+    if (audio.paused) {
+      startMusic();
+    } else {
+      audio.pause();
+      setMusicOn(false);
+    }
+  }, [startMusic]);
 
   // ===================================
   // DETECT DEVICE AND ORIENTATION
@@ -515,11 +668,47 @@ export default function App() {
   ]);
 
   // ===================================
+  // CLEAN UP AUDIO
+  // ===================================
+
+  useEffect(() => {
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+    };
+  }, []);
+
+  // ===================================
   // RENDER
   // ===================================
 
   return (
     <main className="portfolio-shell">
+
+      {/* JAPANESE BACKGROUND MUSIC */}
+
+      <audio
+        ref={audioRef}
+        src={`${import.meta.env.BASE_URL}audio/japanese-ambient.mp3`}
+        loop
+        preload="none"
+        onPlay={() => {
+          setMusicOn(true);
+          setMusicError(false);
+        }}
+        onPause={() => setMusicOn(false)}
+        onError={() => {
+          setMusicError(true);
+          setMusicOn(false);
+          console.error(
+            "Music file not found. Check public/audio/japanese-ambient.mp3"
+          );
+        }}
+      />
+
+      {/* 3D WORLD */}
+
       <div className="scene-layer">
         <Canvas
           shadows={!viewport.touch}
@@ -547,11 +736,24 @@ export default function App() {
         </Canvas>
       </div>
 
+      {/* WELCOME SCREEN */}
+
       {!hasEntered && (
-        <WelcomeOverlay
-          onEnter={() => setHasEntered(true)}
+        <WelcomeOverlay onEnter={enterWorld} />
+      )}
+
+      {/* MUSIC BUTTON */}
+
+      {hasEntered && (
+        <MusicControl
+          audioRef={audioRef}
+          musicOn={musicOn}
+          musicError={musicError}
+          onToggle={toggleMusic}
         />
       )}
+
+      {/* PORTFOLIO INTERFACE */}
 
       {hasEntered && (
         <>
